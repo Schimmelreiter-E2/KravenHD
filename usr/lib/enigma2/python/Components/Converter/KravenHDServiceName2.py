@@ -19,6 +19,7 @@ from Components.Converter.Converter import Converter
 from enigma import iServiceInformation, iPlayableService, iPlayableServicePtr, eServiceReference, eServiceCenter, eTimer, getBestPlayableServiceReference
 from Components.Element import cached
 from Components.config import config
+from functools import cached_property
 import NavigationInstance
 import os
 try:
@@ -73,8 +74,15 @@ class KravenHDServiceName2(Converter, object):
 		self.refstr = self.isStream = self.ref = self.info = self.what = self.tpdata = None
 		self.Timer = eTimer()
 		self.Timer.callback.append(self.neededChange)
-		self.IPTVcontrol = self.isAdditionalService(type=0)
-		self.AlternativeControl = self.isAdditionalService(type=1)
+
+	# Both properties read every service of every bouquet, so this is only done when the result is needed.
+	@cached_property
+	def IPTVcontrol(self):
+		return self.isAdditionalService(type=0)
+
+	@cached_property
+	def AlternativeControl(self):
+		return self.isAdditionalService(type=1)
 
 	def isAdditionalService(self, type=0):
 		def searchService(serviceHandler, bouquet):
@@ -463,16 +471,16 @@ class KravenHDServiceName2(Converter, object):
 			refstr = info.getInfoString(iServiceInformation.sServiceref)
 		if refstr is None:
 			refstr = ''
-		if self.AlternativeControl: 
-			if ref and refstr.startswith('1:134:') and self.ref is None:
+		if ref and refstr.startswith('1:134:') and self.ref is None:
+			if self.AlternativeControl:
 				nref = self.resolveAlternate(ref)
 				if nref:
 					self.ref = nref
 					self.info = eServiceCenter.getInstance().info(self.ref)
 					self.refstr = self.ref.toString()
 					if not self.info: return ""
-		if self.IPTVcontrol:
-			if '%3a//' in refstr or (self.refstr and '%3a//' in self.refstr) or refstr.startswith('4097:'):
+		if '%3a//' in refstr or (self.refstr and '%3a//' in self.refstr) or refstr.startswith('4097:'):
+			if self.IPTVcontrol:
 				self.isStream = True
 		if self.type == self.NAME:
 			name = ref and (info.getName(ref) or 'N/A') or (info.getName() or 'N/A')
