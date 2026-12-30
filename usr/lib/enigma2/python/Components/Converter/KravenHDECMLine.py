@@ -17,7 +17,7 @@
 
 from enigma import iServiceInformation, iPlayableService
 from Components.Converter.Converter import Converter
-from Components.Element import cached
+from Components.Element import ElementError, cached
 from Components.Converter.Poll import Poll
 import os, gettext
 from Tools.Directories import fileExists
@@ -28,8 +28,6 @@ CI = False
 if fileExists("/etc/enigma2/ci0.xml") or fileExists("/etc/enigma2/ci1.xml"):
 	CI = True
 
-lang = language.getLanguage()
-os.environ["LANGUAGE"] = lang[:2]
 gettext.bindtextdomain("enigma2", resolveFilename(SCOPE_LANGUAGE))
 gettext.textdomain("enigma2")
 gettext.bindtextdomain("KravenHD", "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/KravenHD/locale/"))

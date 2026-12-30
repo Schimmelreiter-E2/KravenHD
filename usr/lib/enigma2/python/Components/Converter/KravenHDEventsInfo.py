@@ -17,7 +17,7 @@
 #  please contact me at ochzoetna@gmail.com
 
 from Components.Converter.Converter import Converter
-from Components.Element import cached
+from Components.Element import ElementError, cached
 from Components.VariableText import VariableText
 from enigma import eLabel, eEPGCache, eServiceReference
 from time import localtime, strftime, mktime, time

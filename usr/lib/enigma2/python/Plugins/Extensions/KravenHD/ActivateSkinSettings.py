@@ -21,7 +21,7 @@ from Components.SystemInfo import SystemInfo
 from PIL import Image, ImageFilter, ImageDraw
 from Components.PluginComponent import plugins
 from shutil import move
-from os import remove, system, popen, path
+from os import listdir, remove, system, popen, path
 import time, subprocess
 from Tools.Directories import fileExists
 
