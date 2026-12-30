@@ -23,13 +23,10 @@ import time, os, gettext
 from threading import Thread
 from Components.Converter.Poll import Poll
 from Plugins.Extensions.KravenHD import ping
-from lxml import etree
 from xml.etree.ElementTree import fromstring
 from Tools.Directories import resolveFilename, SCOPE_LANGUAGE, SCOPE_PLUGINS
 from Components.Language import language
 
-lang = language.getLanguage()
-os.environ["LANGUAGE"] = lang[:2]
 gettext.bindtextdomain("enigma2", resolveFilename(SCOPE_LANGUAGE))
 gettext.textdomain("enigma2")
 gettext.bindtextdomain("KravenHD", "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/KravenHD/locale/"))
@@ -56,9 +53,12 @@ def loadWeather():
 		r = ping.doOne("8.8.8.8", 1.5)
 		if r != None and r <= 1.5:
 			print("[KravenHD]: download from URL")
-			import requests  # Imported here and not at the top: the import takes seconds on a slow receiver.
-			res = requests.get('http://weather.service.msn.com/data.aspx?src=windows&weadegreetype=C&culture=' + str(config.plugins.KravenHD.msn_language.value) + '&wealocations=' + str(config.plugins.KravenHD.msn_code.value), timeout=1.5)
-			WEATHER_DATA = fromstring(res.text)
+			from urllib.parse import quote
+			from urllib.request import urlopen  # Not requests: that import takes seconds on a slow receiver.
+			url = ('http://weather.service.msn.com/data.aspx?src=windows&weadegreetype=C&culture=' + str(config.plugins.KravenHD.msn_language.value) + '&wealocations=' + str(config.plugins.KravenHD.msn_code.value))
+			with urlopen(quote(url, safe="%/:=&?~#+!$,;'@()*[]"), timeout=1.5) as res:
+				data = res.read()
+			WEATHER_DATA = fromstring(data)
 			WEATHER_TIME = time.time()
 			WEATHER_LOAD = False
 	except:
