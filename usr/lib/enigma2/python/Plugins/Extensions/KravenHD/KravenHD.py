@@ -29,7 +29,7 @@ from Components.config import config, configfile, getConfigListEntry, ConfigYesN
 from Components.ConfigList import ConfigListScreen
 from Components.Sources.StaticText import StaticText
 from Components.Language import language
-from os import environ, listdir, system, popen, path, makedirs
+from os import listdir, system, popen, path, makedirs
 from shutil import move
 from Components.Pixmap import Pixmap
 from Components.Sources.CanvasSource import CanvasSource
@@ -42,8 +42,6 @@ from xml.etree.ElementTree import fromstring
 
 DESKTOP_WIDTH = getDesktop(0).size().width()
 
-lang = language.getLanguage()
-environ["LANGUAGE"] = lang[:2]
 gettext.bindtextdomain("enigma2", resolveFilename(SCOPE_LANGUAGE))
 gettext.textdomain("enigma2")
 gettext.bindtextdomain("KravenHD", "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/KravenHD/locale/"))
@@ -2800,12 +2798,6 @@ class KravenHD(ConfigListScreen, Screen):
 			if item["key"] == key:
 				return item
 		return list[0]
-
-	def getFontStyleData(self, key):
-		return self.getDataByKey(channelselFontStyles, key)
-
-	def getFontSizeData(self, key):
-		return self.getDataByKey(channelInfoFontSizes, key)
 
 	def save(self, answer=True):
 		self.saveProfile(msg=False)

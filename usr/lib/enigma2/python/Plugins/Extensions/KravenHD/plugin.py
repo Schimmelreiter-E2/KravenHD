@@ -18,14 +18,11 @@
 from Plugins.Plugin import PluginDescriptor
 from enigma import getDesktop
 from Components.Language import language
-from os import environ
 import gettext
 from Tools.Directories import resolveFilename, SCOPE_LANGUAGE, SCOPE_PLUGINS
 from . import KravenHD
 from importlib import reload as reload_module
 
-lang = language.getLanguage()
-environ["LANGUAGE"] = lang[:2]
 gettext.bindtextdomain("enigma2", resolveFilename(SCOPE_LANGUAGE))
 gettext.textdomain("enigma2")
 gettext.bindtextdomain("KravenHD", "%s%s" % (resolveFilename(SCOPE_PLUGINS), "Extensions/KravenHD/locale/"))
