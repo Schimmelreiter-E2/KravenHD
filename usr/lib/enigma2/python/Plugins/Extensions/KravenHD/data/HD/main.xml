@@ -4127,3 +4127,141 @@ if len(listitems.list) &gt; 2:
 	<panel name="RGYB_Buttons" />
 	<panel name="MenuOKExit" />
   </screen>
+
+  <!-- New screens of openATV 8 -->
+  <screen name="SeekBar" position="355,0" size="570,80" title="Seek Bar" flags="wfNoBorder" backgroundColor="transparent" zPosition="2">
+    <widget name="cursor" position="0,0" size="16,16" pixmap="KravenHD/epg/timeline-now_s.png" alphatest="blend" zPosition="8" />
+    <widget name="target" position="42,40" size="490,27" font="Regular;22" backgroundColor="Kravenbg" foregroundColor="KravenFont2" halign="center" valign="center" transparent="1" />
+    <widget source="session.CurrentService" render="Label" position="52,17" size="90,27" font="Regular;22" backgroundColor="Kravenbg" foregroundColor="KravenFont1" halign="right" valign="center" transparent="1">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Progress" position="152,28" size="270,5" foregroundColor="KravenProgress" pixmap="KravenHD/progress/progress270.png" transparent="1" zPosition="7">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <eLabel position="152,30" size="270,1" backgroundColor="KravenLine" />
+    <widget name="length" position="432,17" size="90,27" font="Regular;22" backgroundColor="Kravenbg" foregroundColor="KravenFont1" halign="left" valign="center" transparent="1" />
+    <eLabel position="42,0" size="490,80" backgroundColor="Kravenbg" zPosition="-1" />
+  </screen>
+
+  <screen name="Toast" title="Toast Message" position="center,570" size="62,46" expand="up" maxWidth="900" flags="wfNoBorder,wfModal" backgroundColors="Kravenbg6,#00FFAF00,#00C00000" foregroundColors="KravenFont1,#00000000,#00FFFFFF" widgetBorderColors="KravenBorder,#00000000,#00FFFFFF" zPosition="101">
+    <widget name="background" position="0,0" size="e,e" widgetBorderWidth="1" />
+    <widget name="glyph" position="10,8" size="30,30" font="enigma2icons;30" halign="center" valign="center" transparent="1" />
+    <widget name="text" position="50,8" size="0,30" font="Regular;24" halign="left" valign="center" wrap="on" transparent="1" />
+  </screen>
+
+  <screen name="DeviceManager" position="0,0" size="1280,720" title="Device Manager" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*DeviceManager*-->
+    <widget source="devicelist" render="Listbox" position="42,80" size="736,420" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" selectionPixmap="KravenHD/graphics/sel_30.png" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1">
+      <templates>
+        <template name="Default" fonts="Regular;20,Regular;22" itemHeight="30">
+          <mode name="default">
+            <pixmap index="Image" position="3,3" size="24,24" alpha="blend" scale="centerScaled" />
+            <text index="PartitionSeparator" position="8,0" size="24,30" font="1" verticalAlignment="center" />
+            <text index="Device" position="34,0" size="196,30" font="0" verticalAlignment="center" />
+            <text index="DeviceIndent" position="52,0" size="178,30" font="0" verticalAlignment="center" />
+            <text index="Description" position="236,0" size="344,30" font="0" verticalAlignment="center" />
+            <text index="Size" position="586,0" size="134,30" font="0" horizontalAlignment="right" verticalAlignment="center" />
+          </mode>
+        </template>
+      </templates>
+    </widget>
+    <widget name="description" position="42,510" size="736,108" font="Regular;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" halign="center" valign="center" transparent="1" />
+    <panel name="Title-big"/>
+	<!-- Logo -->
+	<panel name="gradient-menu"/>
+    <panel name="RGYB_Buttons"/>
+    <panel name="MenuOKExit"/>
+  </screen>
+
+  <screen name="MovieDetails" position="0,0" size="1280,720" title="Movie information" flags="wfNoBorder" backgroundColor="transparent" simpleScreen="MovieDetailsSimple">
+	<!--*MovieDetails*-->
+    <widget source="MovieTitle" render="Label" position="42,80" size="736,60" font="Regular;24" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" valign="top" transparent="1" />
+    <widget source="MovieDetails" render="Label" position="42,146" size="736,54" font="Regular;20" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" valign="top" transparent="1" />
+    <eLabel position="42,206" size="736,1" backgroundColor="KravenLine" />
+    <widget source="pageTitle" render="Label" position="42,214" size="736,27" font="Regular;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" valign="center" transparent="1" />
+    <widget name="details" position="42,248" size="736,378" font="Regular;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <widget source="MoviePoster" render="Pixmap" position="888,90" size="300,450" alphatest="blend" scale="1" zPosition="2" />
+    <widget source="MovieLibraryStatus" render="Label" position="820,556" size="418,54" font="Regular;20" backgroundColor="Kravenbg" foregroundColor="KravenFont1" halign="center" transparent="1" />
+    <panel name="Title-big"/>
+	<panel name="Background"/>
+	<panel name="gradient-menu"/>
+    <panel name="RGYB_Buttons"/>
+    <panel name="OKExit"/>
+  </screen>
+
+  <screen name="MovieDetailsSimple" position="0,0" size="1280,720" title="Movie information" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*MovieDetailsSimple*-->
+    <widget source="MovieTitle" render="Label" position="42,80" size="736,60" font="Regular;24" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" valign="top" transparent="1" />
+    <widget source="MovieDetails" render="Label" position="42,146" size="736,54" font="Regular;20" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" valign="top" transparent="1" />
+    <eLabel position="42,206" size="736,1" backgroundColor="KravenLine" />
+    <widget source="pageTitle" render="Label" position="42,214" size="736,27" font="Regular;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" valign="center" transparent="1" />
+    <widget name="details" position="42,248" size="736,378" font="Regular;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <panel name="Title-big"/>
+	<!-- Logo -->
+	<panel name="gradient-menu"/>
+    <panel name="RGYB_Buttons"/>
+    <panel name="OKExit"/>
+  </screen>
+
+  <screen name="TagEditor" position="0,0" size="1280,720" title="Tag Editor" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*TagEditor*-->
+    <widget name="taglist" position="42,80" size="736,540" itemHeight="30" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" selectionPixmap="KravenHD/graphics/sel_30.png" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <panel name="Title-big"/>
+	<!-- Logo -->
+	<panel name="gradient-menu"/>
+    <panel name="RGYB_Buttons"/>
+    <panel name="MenuOKExit"/>
+  </screen>
+
+  <screen name="LogManager" position="0,0" size="1280,720" title="Log Manager" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*LogManager*-->
+    <widget name="list" position="42,80" size="736,510" itemHeight="30" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" selectionPixmap="KravenHD/graphics/sel_30.png" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <widget name="LogsSize" position="42,596" size="736,27" font="Regular2;22" backgroundColor="Kravenbg3" foregroundColor="KravenFont2" halign="center" valign="center" transparent="1" />
+    <panel name="TemplateButtonRed"/>
+    <panel name="TemplateButtonGreen"/>
+    <panel name="TemplateButtonYellow"/>
+    <panel name="Title-big"/>
+	<!-- Logo -->
+	<panel name="gradient-menu"/>
+    <panel name="OKExit"/>
+  </screen>
+
+  <screen name="LogManagerViewLog" position="0,0" size="1280,720" title="Log Manager" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*LogManagerViewLog*-->
+    <widget name="list" position="42,80" size="1196,528" itemHeight="24" valign="center" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" selectionPixmap="KravenHD/graphics/sel_30.png" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <panel name="Title-big"/>
+	<panel name="Background"/>
+	<panel name="gradient-menu"/>
+    <panel name="OKExit"/>
+  </screen>
+
+  <screen name="PackageActionLog" position="0,0" size="1280,720" title="Plugin Action Log" flags="wfNoBorder" backgroundColor="transparent">
+	<!--*PackageActionLog*-->
+    <widget name="log" position="42,80" size="1196,540" font="Regular;20" backgroundColor="Kravenbg3" foregroundColor="KravenFont1" scrollbarMode="showOnDemand" scrollbarWidth="10" transparent="1" />
+    <panel name="Title-big"/>
+	<panel name="Background"/>
+	<panel name="gradient-menu"/>
+    <panel name="RGYB_Buttons"/>
+    <panel name="Exit"/>
+  </screen>
+
+  <screen name="NumberZap" position="center,center" size="270,65" title="QuickZap" flags="wfNoBorder" backgroundColor="Kravenbg6">
+	<widget name="channel" position="20,10" size="150,45" font="Regular2;35" backgroundColor="Kravenbg6" halign="left" valign="center" foregroundColor="KravenFont2" transparent="1"/>
+	<widget name="number" position="180,10" size="70,45" font="Regular2;35" backgroundColor="Kravenbg6" halign="right" valign="center" foregroundColor="KravenFont1" transparent="1"/>
+	<eLabel backgroundColor="KravenBorder" position="0,0" size="270,1" />
+	<eLabel backgroundColor="KravenBorder" position="0,0" size="1,65" />
+	<eLabel backgroundColor="KravenBorder" position="0,64" size="270,1" />
+	<eLabel backgroundColor="KravenBorder" position="269,0" size="1,65" />
+  </screen>
+
+  <screen name="AutoDiseqc" position="0,0" size="1280,720" flags="wfNoBorder" title="AutoDiseqc" backgroundColor="transparent">
+	<!--*AutoDiseqc*-->
+	<widget backgroundColor="Kravenbg3" source="statusbar" render="Label" position="42,80" size="736,60" font="Regular2;24" foregroundColor="KravenFont2" transparent="1" />
+	<widget backgroundColor="Kravenbg3" source="tunerstatusbar" render="Label" position="42,146" size="736,60" font="Regular2;24" foregroundColor="KravenFont2" transparent="1" />
+	<widget backgroundColor="Kravenbg3" name="config" position="42,212" size="736,420" font="Regular;22" foregroundColor="KravenFont1" itemHeight="30" selectionPixmap="KravenHD/graphics/sel_30.png" scrollbarMode="showOnDemand" enableWrapAround="1" transparent="1" />
+    <panel name="Title-big"/>
+	<!-- Logo -->
+	<panel name="gradient-menu"/>
+	<panel name="RGYB_Buttons"/>
+	<panel name="OKExit"/>
+  </screen>
