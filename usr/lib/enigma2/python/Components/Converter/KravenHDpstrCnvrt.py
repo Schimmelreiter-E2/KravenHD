@@ -20,7 +20,10 @@
 from Components.Converter.Converter import Converter
 from Components.Element import cached
 from Components.config import config
-import json, re, os, urllib.request
+import json, re, os
+from threading import Thread
+
+POSTER_LOADING = set()  # The posters that are being downloaded, for all the elements of the skin.
 
 class KravenHDpstrCnvrt(Converter, object):
 	def __init__(self, type):
@@ -53,10 +56,9 @@ class KravenHDpstrCnvrt(Converter, object):
 								ses_ep = self.sessionEpisode(event)
 								if ses_ep != "" and len(ses_ep) > 0:
 									self.srch = "tv"
-									self.searchPoster()
 								else:
 									self.srch = "multi"
-									self.searchPoster()
+								self.searchPoster()
 							else:
 								return self.evntNm
 						except:
@@ -71,17 +73,36 @@ class KravenHDpstrCnvrt(Converter, object):
 	text = property(getText)
 
 	def searchPoster(self):
-		if os.path.isdir(self.posterpath):
-			url_json = "https://api.themoviedb.org/3/search/%s?api_key=3c3efcf47c3577558812bb9d64019d65&query=%s" % (self.srch, self.evntNm)
-			jp = json.load(urllib.request.urlopen(url_json))
-			imgP = (jp['results'][0]['poster_path'])
-			url_poster = "https://image.tmdb.org/t/p/w185_and_h278_bestv2%s" % (imgP)
-			dwn_poster = self.posterpath + "/%s.jpg" % (self.evntNm)
-			if not os.path.exists(dwn_poster):
-				with open(dwn_poster, 'wb') as f:
-					f.write(urllib.request.urlopen(url_poster).read())
-					f.close()
-					return self.evntNm
+		# The download runs in a thread. It would otherwise stop the user interface until the
+		# server has answered, which takes minutes when there is no connection to the internet.
+		poster = self.posterpath + "/%s.jpg" % (self.evntNm)
+		if poster not in POSTER_LOADING:
+			POSTER_LOADING.add(poster)
+			Thread(target=self.loadPoster, args=(self.srch, self.evntNm, poster), name="KravenHDPoster", daemon=True).start()
+
+	def loadPoster(self, srch, evntNm, poster):
+		from twisted.internet import reactor
+		from urllib.parse import quote
+		from urllib.request import urlopen
+		loaded = False
+		try:
+			url_json = "https://api.themoviedb.org/3/search/%s?api_key=3c3efcf47c3577558812bb9d64019d65&query=%s" % (srch, quote(evntNm, safe="+"))
+			with urlopen(url_json, timeout=10) as res:
+				imgP = json.load(res)['results'][0]['poster_path']
+			with urlopen("https://image.tmdb.org/t/p/w185_and_h278_bestv2%s" % (imgP), timeout=10) as res:
+				data = res.read()
+			with open(poster + ".part", 'wb') as f:
+				f.write(data)
+			os.rename(poster + ".part", poster)
+			loaded = True
+		except Exception:
+			pass
+		reactor.callFromThread(self.posterLoaded, poster, loaded)
+
+	def posterLoaded(self, poster, loaded):
+		POSTER_LOADING.discard(poster)
+		if loaded and self.source:  # Show the poster now and not only with the next change of the event.
+			self.changed((self.CHANGED_ALL,))
 
 	def sessionEpisode(self, event):
 		fd = event.getShortDescription() + "\n" + event.getExtendedDescription()
