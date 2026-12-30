@@ -94,10 +94,17 @@ class KravenHDEmptyEpg(VariableText, Renderer):
 				self.testSizeLabel.setText(tmp)
 				text_width = self.testSizeLabel.calculateSize().width()
 				if text_width > (self.sizeX - 30):
-					while (text_width > (self.sizeX - 30)):
-						tmp = tmp[:-1]
-						self.testSizeLabel.setText(tmp)
-						text_width = self.testSizeLabel.calculateSize().width()
+					# Every measurement lays out the text again, so search for the longest text that fits
+					# in halves instead of removing one character at a time.
+					low, high = 0, len(tmp) - 1
+					while low < high:
+						middle = (low + high + 1) // 2
+						self.testSizeLabel.setText(tmp[:middle])
+						if self.testSizeLabel.calculateSize().width() > (self.sizeX - 30):
+							high = middle - 1
+						else:
+							low = middle
+					tmp = tmp[:low]
 					pos = tmp.rfind(' ')
 					if pos != -1:
 						tmp = tmp[:pos].rstrip(' ') + "..."

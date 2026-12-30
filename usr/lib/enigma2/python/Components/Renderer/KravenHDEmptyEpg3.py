@@ -88,10 +88,17 @@ class KravenHDEmptyEpg3(VariableText, Renderer):
 				self.testSizeLabel.setText(tmp)
 				text_height = self.testSizeLabel.calculateSize().height()
 				if text_height > self.sizeY:
-					while (text_height > self.sizeY):
-						tmp = tmp[:-10]
-						self.testSizeLabel.setText(tmp)
-						text_height = self.testSizeLabel.calculateSize().height()
+					# Every measurement lays out the text again, so search for the number of steps of ten
+					# characters to remove in halves instead of trying them one after the other.
+					low, high = 1, (len(tmp) + 9) // 10
+					while low < high:
+						middle = (low + high) // 2
+						self.testSizeLabel.setText(tmp[:-10 * middle])
+						if self.testSizeLabel.calculateSize().height() > self.sizeY:
+							low = middle + 1
+						else:
+							high = middle
+					tmp = tmp[:-10 * low]
 					pos = tmp.rfind(' ')
 					if pos != -1:
 						tmp = tmp[:pos].rstrip(' ') + "..."
